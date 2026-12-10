@@ -70,7 +70,8 @@ must remain literal bytes).
 
 ### Quoting & Multiline Rules
 
-- Single-quoted (`'...'`): literal until matching unescaped `'`; may span lines.
+Single-quoted (`'...'`): strictly literal until the next `'` (no escape processing); may span lines.
+
 - Double-quoted (`"..."`): supports `\"` and `\\` escapes; may span lines.
 - Backtick-quoted (`` `...` ``): literal until matching `` ` ``; may span lines.
 - Unquoted: runs until unescaped `#` preceded by at least one space/tab, or EOL.
@@ -205,6 +206,19 @@ Exit Codes:
 
 JSON report schema MUST contain only key names, line numbers, status counts,
 warnings, and drift candidates—NEVER values.
+
+### JSON Error Contract (`--format json`)
+
+- When `--format json` is active, any operational, parse, or validation error
+  (exit code `1` or `2`) MUST be written to `stdout` as a single valid JSON
+  object with `"error"` (string) and `"exit_code"` (integer `1` or `2`), and
+  `stderr` MUST remain empty. (Non-error `--check` diffs and `--strict`
+  violations continue to emit the JSON sync report on `stdout` with exit code
+  `2` and empty `stderr`.)
+- Error JSON MUST still obey the zero-leak invariant (never include raw secret
+  values or offending line text) and MUST properly escape JSON string
+  characters (such as quotes, backslashes, and control characters).
+- Default `--format text` error behaviour on `stderr` remains unchanged.
 
 ## 9. Release Profile (`Cargo.toml`)
 
