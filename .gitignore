@@ -1,0 +1,25 @@
+# Rust build artifacts
+# Keep Cargo.lock committed for binary crates (ensures reproducible builds)
+/target/
+**/*.rs.bk
+*.pdb
+
+# Prevent accidental secret commits when testing locally
+.env
+.env.*
+!.env.example
+!.env.template
+.envcast.tmp.*
+*.bak
+
+# Allow synthetic test fixtures under tests/
+!tests/fixtures/**
+
+# OS & editor noise
+.DS_Store
+._*
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
