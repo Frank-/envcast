@@ -1,0 +1,21 @@
+name: Auto-close external PRs
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close-external-pr:
+    if: github.event.pull_request.user.login != github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain policy and close PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr comment "$PR_URL" --body "Thanks for your interest in \`envcast\`. This repository is open source to inspect and fork under the MIT License, but it does not accept outside Pull Requests in order to keep the codebase minimal and the security audit surface small. If you have found a bug, please open an Issue with a minimal sanitised reproduction."
+          gh pr close "$PR_URL"

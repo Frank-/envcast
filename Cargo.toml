@@ -2,6 +2,12 @@
 name = "envcast"
 version = "0.1.0"
 edition = "2024"
+description = "Lossless, zero-dependency CLI that aligns .env files to .env.example without leaking secrets"
+license = "MIT"
+repository = "https://github.com/Frank-/envcast"
+readme = "README.md"
+keywords = ["dotenv", "env", "cli", "security", "config"]
+categories = ["command-line-utilities", "config"]
 
 [dependencies]
 

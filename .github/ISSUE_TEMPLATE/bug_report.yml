@@ -1,0 +1,57 @@
+name: Bug Report
+description: Report a reproducible bug in envcast
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **WARNING: NEVER paste real secrets, API tokens, passwords, or production `.env` files.**
+        Replace all real values with dummy placeholders before submitting.
+  - type: input
+    id: version
+    attributes:
+      label: "`envcast --version`"
+      placeholder: "envcast 0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: os_arch
+    attributes:
+      label: "OS and architecture"
+      placeholder: "macOS 15.2 (arm64) / Ubuntu 24.04 (x86_64)"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: "Exact command and flags"
+      placeholder: "envcast --check --strict --format json"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Minimal sanitised `.env.example` and `.env` reproduction"
+      description: "**NEVER paste real secrets.** Use dummy placeholders like `DUMMY_VALUE`."
+      placeholder: |
+        # .env.example
+        PORT=3000
+        API_KEY=
+
+        # .env
+        API_KEY=dummy_secret_value
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behaviour"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual output and exit code"
+    validations:
+      required: true
